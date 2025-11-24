@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@sdk-utils/*": ["src/utils/*"],
+      "@sdk-contracts/*": ["src/contracts/*"],
+      "@sdk-services/*": ["src/services/*"],
+      "@sdk-models/*": ["src/models/*"],
+      "@aut-labs/abi-types": ["../../../../contracts/types/ethers-contracts"]
+    },
+    "esModuleInterop": true,
+    "declaration": true,
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "commonjs",
+    "outDir": "dist",
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "target": "ES2020",
+    "moduleResolution": "node"
+  },
+  "include": ["src/**/*"]
+}

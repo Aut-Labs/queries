@@ -1,8 +1,8 @@
 export * from "../logger.service";
 import { Question, QuestionsModel } from "../../models/question";
-import AutSDK, { QuestOnboarding, Task } from "@aut-labs/sdk";
+import AutSDK, { QuestOnboarding, Task } from "../../sdk/src";
 import { FinalizeTaskResult } from "../../models/finalizeTask";
-import { PluginDefinitionType } from "@aut-labs/sdk/dist/models/plugin";
+import { PluginDefinitionType } from "../../sdk/src";
 
 export async function verifyQuizTask(
   onboardingPluginAddress: string,

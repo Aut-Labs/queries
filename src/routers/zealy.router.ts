@@ -1,24 +1,24 @@
 import { injectable } from "inversify";
 import { Router } from "express";
-import { ZeelyController } from "../controllers/zeely.controller";
+import { ZealyController } from "../controllers/zealy.controller";
 import { container } from "../inversify.config";
 import { getNetworkConfig, LoggerService } from "../services";
 import { NetworkConfigEnv } from "../models/config";
 
 @injectable()
-export class ZeelyRouter {
+export class ZealyRouter {
   private readonly _router: Router;
-  private readonly _zeelyProdController: ZeelyController;
-  private readonly _zeelyDevController: ZeelyController;
+  private readonly _zealyProdController: ZealyController;
+  private readonly _zealyDevController: ZealyController;
 
   constructor() {
     this._router = Router({ strict: true });
-    this._zeelyDevController = new ZeelyController(
+    this._zealyDevController = new ZealyController(
       process.env.GRAPH_API_DEV_URL,
       getNetworkConfig(NetworkConfigEnv.Testnet),
       container.get<LoggerService>(LoggerService)
     );
-    this._zeelyProdController = new ZeelyController(
+    this._zealyProdController = new ZealyController(
       process.env.GRAPH_API_PROD_URL,
       getNetworkConfig(NetworkConfigEnv.Mainnet),
       container.get<LoggerService>(LoggerService)
@@ -38,37 +38,37 @@ export class ZeelyRouter {
     this._router.post(
       "/hasDeployed",
       this.validateApiKey,
-      this._zeelyProdController.hasDeployed
+      this._zealyProdController.hasDeployed
     );
     this._router.post(
       "/isAdmin",
       this.validateApiKey,
-      this._zeelyProdController.isAdmin
+      this._zealyProdController.isAdmin
     );
     this._router.post(
       "/20members",
       this.validateApiKey,
-      this._zeelyProdController.has20Members
+      this._zealyProdController.has20Members
     );
     this._router.post(
       "/50members",
       this.validateApiKey,
-      this._zeelyProdController.has50Members
+      this._zealyProdController.has50Members
     );
     this._router.post(
       "/100members",
       this.validateApiKey,
-      this._zeelyProdController.has100Members
+      this._zealyProdController.has100Members
     );
     this._router.post(
       "/archetype",
       this.validateApiKey,
-      this._zeelyProdController.hasAddedAnArchetype
+      this._zealyProdController.hasAddedAnArchetype
     );
     this._router.post(
       "/domain",
       this.validateApiKey,
-      this._zeelyProdController.hasRegisteredADomain
+      this._zealyProdController.hasRegisteredADomain
     );
 
     //DEV controller
@@ -76,38 +76,38 @@ export class ZeelyRouter {
     this._router.post(
       "/dev/hasDeployed",
       this.validateApiKey,
-      this._zeelyDevController.hasDeployed
+      this._zealyDevController.hasDeployed
     );
     this._router.post(
       "/dev/isAdmin",
       this.validateApiKey,
-      this._zeelyDevController.isAdmin
+      this._zealyDevController.isAdmin
     );
     this._router.post(
       "/dev/20members",
       this.validateApiKey,
-      this._zeelyDevController.has20Members
+      this._zealyDevController.has20Members
     );
     this._router.post(
       "/dev/50members",
       this.validateApiKey,
-      this._zeelyDevController.has50Members
+      this._zealyDevController.has50Members
     );
     this._router.post(
       "/dev/100members",
       this.validateApiKey,
-      this._zeelyDevController.has100Members
+      this._zealyDevController.has100Members
     );
     this._router.post(
       "/dev/archetype",
       this.validateApiKey,
-      this._zeelyDevController.hasAddedAnArchetype
+      this._zealyDevController.hasAddedAnArchetype
     );
 
     this._router.post(
       "/dev/domain",
       this.validateApiKey,
-      this._zeelyDevController.hasRegisteredADomain
+      this._zealyDevController.hasRegisteredADomain
     );
   }
 

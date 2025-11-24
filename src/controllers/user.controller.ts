@@ -2,13 +2,13 @@ import { LoggerService } from "../services/logger.service";
 import { injectable } from "inversify";
 import { UserModel } from "../models/user";
 import jwt from "jsonwebtoken";
-import AutSDK from "@aut-labs/sdk";
+import AutSDK from "../sdk/src";
 import { getNetworkConfig } from "../services";
 import { getSigner } from "../tools/ethers";
 import { AutIDBadgeGenerator } from "../tools/ImageGeneration/AutIDBadge/AutIDBadgeGenerator";
 import { SWIDParams } from "../tools/ImageGeneration/AutIDBadge/Badge.model";
 import { AddressModel } from "../models/address";
-import { MultiSigner } from "@aut-labs/sdk/dist/models/models";
+import { MultiSigner } from "../sdk/src";
 import { NetworkConfigEnv } from "../models/config";
 import { generateAutIdDAOSigil } from "../tools/ImageGeneration/AutSIgilGenerator/SigilGenerator";
 import axios from "axios";
@@ -34,19 +34,19 @@ function replaceAll(str, find, replace) {
   return str.replace(new RegExp(escapeRegExp(find), "g"), replace);
 }
 
-const getNovaDetailsPromise = async (sdk: AutSDK, novaAddress: string) => {
+const getHubDetailsPromise = async (sdk: AutSDK, hubAddress: string) => {
   return new Promise(async (resolve, reject) => {
     // try {
-    //   const nova = sdk.initService<NovaContract>(NovaContract, novaAddress);
+    //   const nova = sdk.initService<HubContract>(HubContract, hubAddress);
     //   const admins = await nova.contract.getAdmins();
     //   const hiddenAdmins = getHiddenAdminAddressesArray();
     //   if (hiddenAdmins.includes(admins[0])) {
     //     resolve(null);
     //   } else {
     //     const pluginDefinition =
-    //       await sdk.pluginRegistry.getPluginDefinitionByType(novaAddress, 1);
+    //       await sdk.pluginRegistry.getPluginDefinitionByType(hubAddress, 1);
     //     if (pluginDefinition.data) {
-    //       const nova = sdk.initService<Nova>(Nova, novaAddress);
+    //       const nova = sdk.initService<Hub>(Hub, hubAddress);
     //       const daoAdminsResponse = await nova.contract.admins.getAdmins();
     //       const daoData = await nova.contract.metadata.getMetadataUri();
     //       const onboardingQuest = sdk.initService<QuestOnboarding>(
@@ -74,14 +74,14 @@ const getNovaDetailsPromise = async (sdk: AutSDK, novaAddress: string) => {
     //         }
     //       );
     //       const isThereAtLeastOneActive = activeQuests > 0;
-    //       const isNovaExpired = pastQuests === allQuests.length;
+    //       const isHubExpired = pastQuests === allQuests.length;
     //       if (!isThereAtLeastOneActive) {
     //         resolve(null);
     //       } else {
     //         resolve({
-    //           isNovaExpired,
+    //           isHubExpired,
     //           onboardingQuestAddress: onboardingQuest.contract.contract.address,
-    //           novaAddress,
+    //           hubAddress,
     //           admin: daoAdminsResponse.data[0],
     //           daoMetadataUri: daoData.data,
     //           quests: quests.data,
@@ -97,22 +97,22 @@ const getNovaDetailsPromise = async (sdk: AutSDK, novaAddress: string) => {
   });
 };
 
-const getLeaderBoardNovaDetailsPromise = async (
+const getLeaderBoardHubDetailsPromise = async (
   sdk: AutSDK,
-  novaAddress: string
+  hubAddress: string
 ) => {
   return new Promise(async (resolve, reject) => {
     try {
-      // const nova = sdk.initService<NovaContract>(NovaContract, novaAddress);
+      // const nova = sdk.initService<HubContract>(HubContract, hubAddress);
       // const admins = await nova.contract.getAdmins();
       // const hiddenAdmins = getHiddenAdminAddressesArray();
       // if (hiddenAdmins.includes(admins[0])) {
       //   resolve(null);
       // } else {
       //   const pluginDefinition =
-      //     await sdk.pluginRegistry.getPluginDefinitionByType(novaAddress, 1);
+      //     await sdk.pluginRegistry.getPluginDefinitionByType(hubAddress, 1);
       //   if (pluginDefinition.data) {
-      //     const nova = sdk.initService<Nova>(Nova, novaAddress);
+      //     const nova = sdk.initService<Hub>(Hub, hubAddress);
       //     const daoData = await nova.contract.metadata.getMetadataUri();
       //     let members = [];
       //     let totalMembers = 0;
@@ -124,7 +124,7 @@ const getLeaderBoardNovaDetailsPromise = async (
       //       resolve(null);
       //     }
       //     resolve({
-      //       novaAddress,
+      //       hubAddress,
       //       daoMetadataUri: daoData.data,
       //       members,
       //       totalMembers,
@@ -167,17 +167,17 @@ export class UserController {
     }
   };
 
-  public getNovas = async (req, res) => {
+  public getHubs = async (req, res) => {
     const promises = [];
     try {
       const sdk = await AutSDK.getInstance(false);
-      const novaRes = await sdk.novaRegistry.contract.getNovas();
+      const hubRes = await sdk.hubRegistry.contract.getHubs();
 
-      const allDaos = [...novaRes.data];
+      const allDaos = [...hubRes.data];
 
       for (let index = 0; index < allDaos.length; index++) {
-        const novaAddress = allDaos[index];
-        promises.push(getNovaDetailsPromise(sdk, novaAddress));
+        const hubAddress = allDaos[index];
+        promises.push(getHubDetailsPromise(sdk, hubAddress));
       }
 
       await Promise.all(promises)
@@ -194,19 +194,19 @@ export class UserController {
     }
   };
 
-  public getLeaderNovas = async (req, res) => {
+  public getLeaderHubs = async (req, res) => {
     const promises = [];
     try {
       const sdk = await AutSDK.getInstance(false);
 
-      const novaRes = await sdk.novaRegistry.contract.getNovas();
+      const hubRes = await sdk.hubRegistry.contract.getHubs();
 
       const MAX_DAOS = -30;
-      const allDaos = [...novaRes.data].splice(MAX_DAOS);
+      const allDaos = [...hubRes.data].splice(MAX_DAOS);
 
       for (let index = 0; index < allDaos.length; index++) {
-        const novaAddress = allDaos[index];
-        promises.push(getLeaderBoardNovaDetailsPromise(sdk, novaAddress));
+        const hubAddress = allDaos[index];
+        promises.push(getLeaderBoardHubDetailsPromise(sdk, hubAddress));
       }
 
       function compare(a, b) {
@@ -235,14 +235,14 @@ export class UserController {
 
   public generateSigil = async (req, res) => {
     try {
-      if (!req.params.novaAddress) {
-        return res.status(400).send(`"novaAddress" not provided.`);
+      if (!req.params.hubAddress) {
+        return res.status(400).send(`"hubAddress" not provided.`);
       }
-      if (!isAddress(req.params.novaAddress)) {
-        return res.status(400).send(`Invalid "novaAddress" provided.`);
+      if (!isAddress(req.params.hubAddress)) {
+        return res.status(400).send(`Invalid "hubAddress" provided.`);
       }
       const { toBase64: toBase64Sigil } = await generateAutIdDAOSigil(
-        req.params.novaAddress
+        req.params.hubAddress
       );
       const sigil = await toBase64Sigil();
       res.status(200).send({ sigil });
@@ -273,8 +273,8 @@ export class UserController {
       if (!requestConfig.network) {
         return res.status(400).send(`"network" not provided.`);
       }
-      if (!requestConfig.novaAddress) {
-        return res.status(400).send(`"novaAddress" not provided.`);
+      if (!requestConfig.hubAddress) {
+        return res.status(400).send(`"hubAddress" not provided.`);
       }
       if (!requestConfig.timestamp) {
         return res.status(400).send(`"timestamp" not provided.`);
@@ -289,7 +289,7 @@ export class UserController {
       const { toBase64 } = await AutIDBadgeGenerator(config);
       const badge = await toBase64();
       const { toBase64: toBase64Sigil } = await generateAutIdDAOSigil(
-        requestConfig.novaAddress
+        requestConfig.hubAddress
       );
       const sigil = await toBase64Sigil();
       res.status(200).send({ badge, sigil });
@@ -363,10 +363,10 @@ export class UserController {
   // Set note
   public setAddressNote = async (req, res) => {
     try {
-      const { address, note, novaAddress } = req.body;
+      const { address, note, hubAddress } = req.body;
       let addressNote = await AddressModel.findOne({
         address: address,
-        novaAddress: novaAddress,
+        hubAddress: hubAddress,
       });
       if (addressNote) {
         res.status(200).send();
@@ -386,10 +386,10 @@ export class UserController {
   // Get address note
   public getAddressNote = async (req, res) => {
     try {
-      const { address, novaAddress } = req.params;
+      const { address, hubAddress } = req.params;
       let addressNote = await AddressModel.findOne({
         address: address,
-        novaAddress: novaAddress,
+        hubAddress: hubAddress,
       });
       if (addressNote) {
         res.status(200).send({ address, note: addressNote.note });
@@ -405,10 +405,10 @@ export class UserController {
   // Get many addresses notes
   public getManyAddressNotes = async (req, res) => {
     try {
-      const { admins, novaAddress } = req.body;
+      const { admins, hubAddress } = req.body;
       const foundAddresses = await AddressModel.find({
         address: { $in: admins },
-        novaAddress: novaAddress,
+        hubAddress: hubAddress,
       });
       res.status(200).send(foundAddresses);
     } catch (e) {
@@ -420,14 +420,14 @@ export class UserController {
   // Set many addresses notes
   public setManyAddresses = async (req, res) => {
     try {
-      const { admins, novaAddress } = req.body;
+      const { admins, hubAddress } = req.body;
       // const foundAddresses = await AddressModel.find({
       //   address: { $in: addresses },
       // });
       const updated = admins.map((data) => {
         return {
           updateOne: {
-            filter: { address: data.address, novaAddress: novaAddress },
+            filter: { address: data.address, hubAddress: hubAddress },
             update: { $set: data },
             upsert: true,
           },
@@ -445,13 +445,13 @@ export class UserController {
 
   public deleteManyAddresses = async (req, res) => {
     try {
-      const { admins, novaAddress } = req.body;
+      const { admins, hubAddress } = req.body;
       // const foundAddresses = await AddressModel.find({
       //   address: { $in: addresses },
       // });
       // const identifiersArray = admins.map((data) => data.address);
 
-      const filter = { address: { $in: admins }, novaAddress: novaAddress }; // Assuming 'address' is the identifier
+      const filter = { address: { $in: admins }, hubAddress: hubAddress }; // Assuming 'address' is the identifier
 
       const result = await AddressModel.deleteMany(filter);
 
@@ -526,7 +526,7 @@ export class UserController {
         id
         username
         tokenID
-        novaAddress
+        hubAddress
         role
         commitment
         metadataUri

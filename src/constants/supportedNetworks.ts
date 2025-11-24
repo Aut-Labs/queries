@@ -1,20 +1,7 @@
 export const supportedNetworks = [
-    'btc-mainnet',
     'eth-mainnet',
-    'eth-goerli',
-    'matic-mainnet',
-    'matic-mumbai',
-    'bsc-mainnet',
-    'bsc-testnet',
-    'avalanche-mainnet',
-    'avalanche-testnet',
-    'fantom-mainnet',
-    'fantom-testnet',
-    'aurora-mainnet',
-    'aurora-testnet',
-    'harmony-mainnet',
-    'harmony-testnet',
-    'solana-mainnet'
+    'polygon-mainnet',
+    'polygon-amoy',
 ]
 
 export const supportFunction = (networkName: string): boolean => {

@@ -1,15 +1,15 @@
 import { injectable } from "inversify";
 import { LoggerService } from "../services/logger.service";
 import { gql, GraphQLClient } from "graphql-request";
-import { MultiSigner } from "@aut-labs/sdk/dist/models/models";
-import AutSDK, { fetchMetadata, Nova } from "@aut-labs/sdk";
+import { MultiSigner } from "../sdk/src";
+import AutSDK, { fetchMetadata, Hub } from "../sdk/src";
 import { AmoyNetwork } from "../services/networks";
 import { getSigner } from "../tools/ethers";
 import axios from "axios";
 import { NetworkConfig } from "../models/config";
 
 @injectable()
-export class ZeelyController {
+export class ZealyController {
   private graphqlClient: GraphQLClient;
   private networkConfig: NetworkConfig;
 
@@ -89,7 +89,7 @@ export class ZeelyController {
       const sdk = await AutSDK.getInstance();
 
       for (const hub of autID.joinedHubs) {
-        const nova = sdk.initService<Nova>(Nova, hub.hubAddress);
+        const nova = sdk.initService<Hub>(Hub, hub.hubAddress);
         const isAdmin = await nova.contract.admins.isAdmin(wallet);
         if (isAdmin) {
           return res.status(200).send({ message: "User is an admin" });
@@ -143,8 +143,8 @@ export class ZeelyController {
 
       const autIdsResponse = await this.graphqlClient.request<any>(gql`
       query GetAutIds {
-        autIDs(where: { novaAddress: "${nova.address.toLowerCase()}" }, first: 10000){
-          novaAddress
+        autIDs(where: { hubAddress: "${nova.address.toLowerCase()}" }, first: 10000){
+          hubAddress
         }
       }
     `);
@@ -154,7 +154,7 @@ export class ZeelyController {
       if (numberOfMembers > 20) {
         return res
           .status(200)
-          .send({ message: "Nova has more than 20 members" });
+          .send({ message: "Hub has more than 20 members" });
       }
       return res.status(400).send({ message: "Less than 20 members" });
     } catch (e) {
@@ -204,8 +204,8 @@ export class ZeelyController {
 
       const autIdsResponse = await this.graphqlClient.request<any>(gql`
       query GetAutIds {
-        autIDs(where: { novaAddress: "${nova.address.toLowerCase()}" }, first: 10000){
-          novaAddress
+        autIDs(where: { hubAddress: "${nova.address.toLowerCase()}" }, first: 10000){
+          hubAddress
         }
       }
     `);
@@ -215,7 +215,7 @@ export class ZeelyController {
       if (numberOfMembers > 50) {
         return res
           .status(200)
-          .send({ message: "Nova has more than 50 members" });
+          .send({ message: "Hub has more than 50 members" });
       }
       return res.status(400).send({ message: "Less than 50 members" });
     } catch (e) {
@@ -265,8 +265,8 @@ export class ZeelyController {
 
       const autIdsResponse = await this.graphqlClient.request<any>(gql`
       query GetAutIds {
-        autIDs(where: { novaAddress: "${nova.address.toLowerCase()}" }, first: 10000){
-          novaAddress
+        autIDs(where: { hubAddress: "${nova.address.toLowerCase()}" }, first: 10000){
+          hubAddress
         }
       }
     `);
@@ -276,7 +276,7 @@ export class ZeelyController {
       if (numberOfMembers > 100) {
         return res
           .status(200)
-          .send({ message: "Nova has more than 100 members" });
+          .send({ message: "Hub has more than 100 members" });
       }
       return res.status(400).send({ message: "Less than 100 members" });
     } catch (e) {

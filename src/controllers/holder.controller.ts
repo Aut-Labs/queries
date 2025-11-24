@@ -3,10 +3,10 @@ import { injectable } from "inversify";
 import { Response } from "express";
 import { getNetworkConfig, getNetworksConfig } from "../services";
 import { getSigner } from "../tools/ethers";
-import AutSDK from "@aut-labs/sdk";
+import AutSDK from "../sdk/src";
 import { Holder } from "../models/holder";
-import { AutIDQuery } from "@aut-labs/sdk/dist/services/autID.service";
-import { MultiSigner } from "@aut-labs/sdk/dist/models/models";
+import { AutIDQuery } from "../sdk/src";
+import { MultiSigner } from "../sdk/src";
 import { isAddress } from "ethers";
 
 @injectable()

@@ -5,8 +5,8 @@ import { App } from "./app";
 import { LoggerService, getNetworkConfig } from "./services";
 import { connect } from "mongoose";
 import { getSigner } from "./tools/ethers";
-import AutSDK from "@aut-labs/sdk";
-import { MultiSigner } from "@aut-labs/sdk/dist/models/models";
+import AutSDK from "./sdk/src";
+import { MultiSigner } from "./sdk/src";
 import { NetworkConfigEnv } from "./models/config";
 // initialize configuration
 dotenv.config();

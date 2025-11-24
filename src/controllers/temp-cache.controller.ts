@@ -74,7 +74,7 @@ export class TempCacheController {
 
   public getDAOBetaProgress = async (req: any, res: Response) => {
     try {
-      const { novaAddress } = req.params;
+      const { hubAddress } = req.params;
       let parsedResult = null;
       try {
         const found = await TempCacheModel.find({
@@ -88,7 +88,7 @@ export class TempCacheController {
             updated_object["updatedAt"] = obj.updatedAt;
             return updated_object;
           })
-          .filter((obj) => obj["novaAddress"] === novaAddress);
+          .filter((obj) => obj["hubAddress"] === hubAddress);
       } catch (error) {}
       return res.status(200).send(parsedResult);
     } catch (err) {

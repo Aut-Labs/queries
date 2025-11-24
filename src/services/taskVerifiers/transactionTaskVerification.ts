@@ -2,7 +2,7 @@ export * from "../logger.service";
 import axios from "axios";
 import AutSDK, {
   QuestOnboarding, Task,
-} from "@aut-labs/sdk";
+} from "../../sdk/src";
 import { getJSONFromURI, ipfsCIDToHttpUrl } from "../../tools/ethers";
 import { FinalizeTaskResult } from "../../models/finalizeTask";
 import { supportFunction } from "../../constants/supportedNetworks";

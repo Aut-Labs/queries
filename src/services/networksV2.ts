@@ -18,7 +18,7 @@ export const AmoyNetworkV2 = (): NetworkConfig => ({
     trustedForwarderAddress: process.env.AMOY_TRUSTED_FORWARDER_ADDRESS_V2,
     daoExpanderRegistryAddress: process.env.AMOY_DAO_REGISTRY_ADDRESS,
     daoExpanderFactoryAddress: process.env.AMOY_DAO_FACTORY_ADDRESS,
-    novaRegistryAddress: process.env.AMOY_AUT_NOVA_REGISTRY_ADDRESS,
+    hubRegistryAddress: process.env.AMOY_AUT_NOVA_REGISTRY_ADDRESS,
     novaFactoryAddress: process.env.AMOY_AUT_DAO_FACTORY_ADDRESS,
     hackerDaoAddress: process.env.AMOY_HACKERS_DAO_ADDRESS,
     daoTypesAddress: process.env.AMOY_DAO_TYPES_ADDRESS,

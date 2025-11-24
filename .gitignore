@@ -16,10 +16,12 @@ results
 tmp
 
 # API keys and secrets
-#.env
+.env
+env.prod.txt
 
 # Dependency directory
-node_modules
+/node_modules
+/dist
 
 # OS metadata
 .DS_Store

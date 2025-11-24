@@ -1,7 +1,7 @@
 import { LoggerService } from "../services/logger.service";
 import { injectable } from "inversify";
 import { Response } from "express";
-import AutSDK, { Nova } from "@aut-labs/sdk";
+import AutSDK, { Hub } from "../sdk/src";
 import { QuestionsModel } from "../models/question";
 
 const verifyIsAdmin = async (
@@ -12,16 +12,16 @@ const verifyIsAdmin = async (
   // const sdk = await AutSDK.getInstance(false);
 
   // const holderDaos = await sdk.autID.contract.getHolderDAOs(userAddress);
-  // let novaAddress = null;
+  // let hubAddress = null;
   // for (let i = 0; i < holderDaos.data.length; i++) {
-  //   if (novaAddress) {
+  //   if (hubAddress) {
   //     break;
   //   }
   //   const dao = holderDaos.data[i];
   //   const pluginIds =
-  //     await sdk.pluginRegistry.contract.functions.getPluginIdsByNova(dao);
+  //     await sdk.pluginRegistry.contract.functions.getPluginIdsByHub(dao);
   //   for (let j = 0; j < pluginIds.length; j++) {
-  //     if (novaAddress) {
+  //     if (hubAddress) {
   //       break;
   //     }
   //     const pluginId = pluginIds[j];
@@ -30,14 +30,14 @@ const verifyIsAdmin = async (
   //         pluginId
   //       );
   //     if (pluginInstance.pluginAddress === taskAddress) {
-  //       novaAddress = dao;
+  //       hubAddress = dao;
   //       break;
   //     }
   //   }
   // }
-  // const nova = sdk.initService<Nova>(
-  //   Nova,
-  //   novaAddress
+  // const nova = sdk.initService<Hub>(
+  //   Hub,
+  //   hubAddress
   // );
   // const isAdmin = await nova.contract.admins.isAdmin(userAddress);
   // return isAdmin.data;

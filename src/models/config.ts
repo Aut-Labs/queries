@@ -13,7 +13,7 @@ export interface NetworkContracts {
   taskRegistryAddress: string;
   interactionFactoryAddress: string;
   trustedForwarderAddress: string;
-  novaRegistryAddress: string;
+  hubRegistryAddress: string;
   novaFactoryAddress: string;
   hackerDaoAddress: string;
   allowListAddress: string;

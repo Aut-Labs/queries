@@ -22,7 +22,16 @@
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true,
     "paths": {
-      "*": ["node_modules/*"]
+      "*": ["node_modules/*"],
+      "@aut-labs/sdk": ["./sdk/src/index.ts"],
+      "@aut-labs/sdk/dist/*": ["./sdk/src/*"],
+      "@aut-labs/sdk/*": ["./sdk/src/*"],
+      "@sdk-models/*": ["./sdk/src/models/*"],
+      "@sdk-services/*": ["./sdk/src/services/*"],
+      "@sdk-utils/*": ["./sdk/src/utils/*"],
+      "@sdk-contracts/*": ["./sdk/src/contracts/*"],
+      "@aut-labs/abi-types": ["./sdk/src/abi-types/index.ts"],
+      "@aut-labs/abi-types/*": ["./sdk/src/abi-types/*"]
     }
   },
   "include": ["src/**/*.ts", "src/signature.js"],
