@@ -22,6 +22,7 @@ env.prod.txt
 # Dependency directory
 /node_modules
 /dist
+/src/sdk
 
 # OS metadata
 .DS_Store
